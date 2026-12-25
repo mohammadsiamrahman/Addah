@@ -123,5 +123,8 @@ document.getElementById('t').value='';
 </script><script>setInterval(()=>{if(!document.getElementById('cmok')){let h=document.createElement('div');h.id='cmok';h.textContent='💬 কমেন্ট চালু';h.style.cssText='background:green;color:white;text-align:center;padding:8px;font-weight:bold';document.body.prepend(h)}document.querySelectorAll('div,button,span,a').forEach(b=>{let t=b.textContent.trim();if(/লাইক\s_\d/.test(t)&&t.length<20&&!b.dataset.x&&![...b.children].some(e=>/লাইক\s_\d/.test(e.textContent))){b.dataset.x=1;let c=document.createElement('button');c.textContent='💬 কমেন্ট';c.style.cssText='width:49%;padding:12px;margin:4px 0;font-size:16px';let s=document.createElement('button');s.textContent='↗ শেয়ার';s.style.cssText=c.style.cssText;b.after(s);b.after(c);c.onclick=e=>{e.stopPropagation();let v=prompt('কমেন্ট লেখো');if(v){let d=document.createElement('div');d.textContent='💬 '+v;b.parentElement.append(d)}};s.onclick=e=>{e.stopPropagation();navigator.share?navigator.share({title:'Addah',url:location.href}):prompt('লিংক কপি করো',location.href)}}})},1000);</script>
  
  <script src="fb.js"></script>
+<script>
+document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('প্রোফাইল সাজাও')){b.onclick=()=>{let m=document.querySelector('[id*=edit i],[id*=modal i],[class*=modal i]');if(m){m.style.display='flex';m.classList.remove('hidden')}else alert('খুলছে')}}})
+</script> 
 </body>
 </html>
