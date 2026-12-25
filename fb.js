@@ -3,6 +3,9 @@ addEventListener('load',function(){document.getElementById('fbb').onclick=functi
 f.onchange=()=>{let i=new Image;i.src=URL.createObjectURL(f.files[0]);i.style.width='100%';p.prepend(i)}
 
 
+addEventListener('click',e=>{let i=document.querySelector('img[src^="blob:"]');if(i&&e.target.textContent.trim()=='পোস্ট')e.target.closest('div').after(i)})
+
+
 
 f.onchange=()=>{let i=new Image;i.src=URL.createObjectURL(f.files[0]);i.style.width='100%';f.after(i)}
 
