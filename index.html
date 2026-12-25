@@ -1,9 +1,21 @@
 
-<meta  charset="UTF-8">
+
+<!DOCTYPE html>
+<meta name=viewport content="width=device-width">
+<style>body{font-family:sans-serif;background:#eee}header{background:#1877f2;color:#fff;padding:15px;font-size:24px}.p{background:#fff;margin:10px;padding:15px;border-radius:10px}textarea{width:95%;height:70px}button{background:#1877f2;color:#fff;border:0;padding:10px}.e{display:none;font-size:30px}.e span{padding:5px}</style>
+<header>Addah</header>
+<div class=p><b>Mohammad siam Rahman</b><br><br><textarea id=t></textarea><br><button onclick=post()>পোস্ট</button></div>
+<div id=s></div>
+<script>
+function post(){if(!t.value)return;s.innerHTML='<div class=p><b>Mohammad siam Rahman</b><br>'+t.value+'<div class=e><span onclick=r(this)>👍</span><span onclick=r(this)>❤️</span><span onclick=r(this)>😆</span><span onclick=r(this)>😮</span><span onclick=r(this)>😢</span><span onclick=r(this)>😡</span></div><br><button onclick=p(this)>👍 লাইক</button> <b></b></div>'+s.innerHTML;t.value=''}
+function p(b){b.parentNode.querySelector('.e').style.display='block'}
+function r(x){let d=x.parentNode.parentNode;d.querySelector('button').innerText=x.innerText;d.querySelectorAll('b')[1].innerText=' 1';x.parentNode.style.display='none'}
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Addah</title>
 <style>
-body{font-family:sans-serif;background:#f0f2f5;margin:0}
+
 header{background:#1877f2;color:white;padding:15px;font-size:28px;font-weight:bold;text-align:center}
 .box,.post{background:white;margin:15px;padding:15px;border-radius:10px}
 textarea{width:95%;height:80px;font-size:18px}
