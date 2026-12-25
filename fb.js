@@ -5,6 +5,9 @@ f.onchange=()=>{let i=new Image;i.src=URL.createObjectURL(f.files[0]);i.style.wi
 
 addEventListener('click',e=>{let i=document.querySelector('img[src^="blob:"]');if(i&&e.target.textContent.trim()=='পোস্ট')e.target.closest('div').after(i)})
 
+addEventListener('click',e=>{let i=document.querySelector('img[src^="blob:"]');if(i&&e.target.textContent.trim()=='পোস্ট'){i.style.display='block';e.target.parentElement.parentElement.after(i)}})
+
+
 
 
 f.onchange=()=>{let i=new Image;i.src=URL.createObjectURL(f.files[0]);i.style.width='100%';f.after(i)}
