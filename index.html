@@ -1,0 +1,42 @@
+eadeta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addah</title>
+<style>
+body{font-family:sans-serif;background:#f0f2f5;margin:0}
+header{background:#1877f2;color:white;padding:15px;font-size:28px;font-weight:bold;text-align:center}
+.box,.post{background:white;margin:15px;padding:15px;border-radius:10px}
+textarea{width:95%;height:80px;font-size:18px}
+button{background:#1877f2;color:white;border:0;padding:10px 25px;border-radius:8px;font-size:18px}
+.like{background:white;color:#1877f2;border:1px solid #1877f2;margin-top:10px}
+.name{font-weight:bold;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>Addah</header>
+<div class="box">
+<div class="name">তুমি</div>
+<textarea id="t" placeholder="কি ভাবতাছো?"></textarea>
+<br><br>
+<button onclick="post()">পোস্ট করো</button>
+</div>
+<div id="feed">
+<div class="post">
+<div class="name">Addah</div>
+স্বাগতম! এইটা তোমার নিজের অ্যাপ
+<br>
+<button class="like" onclick="this.innerText='লাইক হইছে'">লাইক</button>
+</div>
+</div>
+<script>
+function post(){
+let v=document.getElementById('t').value;
+if(!v)return;
+let d=document.createElement('div');
+d.className='post';
+d.innerHTML='<div class="name">তুমি</div>'+v;
+document.getElementById('feed').prepend(d);
+document.getElementById('t').value='';
+}
+</script>
+</body>
+</html>
