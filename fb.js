@@ -6,6 +6,9 @@ f.onchange=()=>{let i=new Image;i.src=URL.createObjectURL(f.files[0]);i.style.wi
 addEventListener('click',e=>{let i=document.querySelector('img[src^="blob:"]');if(i&&e.target.textContent.trim()=='পোস্ট')e.target.closest('div').after(i)})
 
 addEventListener('click',e=>{let i=document.querySelector('img[src^="blob:"]');if(i&&e.target.textContent.trim()=='পোস্ট'){i.style.display='block';e.target.parentElement.parentElement.after(i)}})
+addEventListener('load',()=>{let a=JSON.parse(localStorage.a||'[]');a.forEach(x=>{let d=document.createElement('div');d.innerHTML=x;d.style.cssText='background:#fff;margin:10px;padding:10px;border-radius:10px';document.body.append(d)})})
+addEventListener('click',async e=>{if(e.target.textContent.trim()!='পোস্ট')return;let t=document.querySelector('textarea')?.value||'';let i=document.querySelector('img[src^="blob:"]:not([data-d])');let s='';if(i){i.dataset.d=1;let b=await(await fetch(i.src)).blob();let m=await createImageBitmap(b);let c=document.createElement('canvas');c.width=Math.min(800,m.width);c.height=c.width*m.height/m.width;c.getContext('2d').drawImage(m,0,0,c.width,c.height);s=c.toDataURL('image/jpeg',.7)}let d=document.createElement('div');d.textContent=t;if(s){let m=new Image();m.src=s;m.style.width='100%';d.append(m)}let a=JSON.parse(localStorage.a||'[]');a.push(d.innerHTML);localStorage.a=JSON.stringify(a)},true)
+
 
 
 
