@@ -1,194 +1,126 @@
-
-
-html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>আড্ডা</title>
-<style>
-body{font-family:sans-serif;background:#f0f2f5;margin:0}
-header{background:#1877f2;color:#fff;padding:15px;font-size:24px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
-button{background:#1877f2;color:#fff;border:0;padding:10px 15px;border-radius:8px;font-size:16px}
-header button{background:#fff;color:#1877f2;font-weight:bold}
-.box{background:#fff;margin:15px;padding:15px;border-radius:12px}
-textarea,input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
-.post{background:#fff;margin:15px;padding:15px;border-radius:12px}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}
-.card{background:#fff;padding:20px;border-radius:12px;width:85%;max-width:350px}
-</style>
-</head>
-<body>
-<header>আড্ডা <button id="profileBtn">প্রোফাইল সাজাও</button></header>
-<div class="box">
-<h3 id="myName">আমার নাম</h3>
-<p id="myBio"></p>
-<textarea id="postText" placeholder="কি ভাবতেছো?"></textarea>
-<button id="postBtn">পোস্ট করো</button>
-</div>
-<div id="feed"></div>
-<div id="modal">
-<div class="card">
-<h3>প্রোফাইল সাজাও</h3>
-<input id="nameInput" placeholder="তোমার নাম">
-<input id="bioInput" placeholder="তোমার সম্পর্কে">
-<button id="saveBtn">সেভ করো</button>
-<button id="closeBtn" style="background:#666">বন্ধ করো</button>
-</div>
-</div>
-<script>
-var modal=document.getElementById('modal');
-document.getElementById('profileBtn').onclick=function(){modal.style.display='flex';};
-document.getElementById('closeBtn').onclick=function(){modal.style.display='none';};
-document.getElementById('saveBtn').onclick=function(){
-var n=document.getElementById('nameInput').value;
-var b=document.getElementById('bioInput').value;
-if(n){document.getElementById('myName').textContent=n;localStorage.setItem('name',n);}
-document.getElementById('myBio').textContent=b;
-localStorage.setItem('bio',b);
-modal.style.display='none';
-};
-document.getElementById('postBtn').onclick=function(){
-var t=document.getElementById('postText').value;
-if(!t)return;
-var d=document.createElement('div');
-d.className='post';
-d.textContent=t;
-document.getElementById('feed').prepend(d);
-document.getElementById('postText').value='';
-};
-var sn=localStorage.getItem('name');
-var sb=localStorage.getItem('bio');
-if(sn)document.getElementById('myName').textContent=sn;
-if(sb)document.getElementById('myBio').textContent=sb;
-</script>
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-<title>Addah</title><link rel="manifest" href="manifest.json"><link rel="icon" href="FB_IMG_17981820779299654.jpg"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
-
-
-
-<link rel=apple-touch-icon href=https://placehold.co/192x192/1877f2/ffffff/png?text=A><link rel=icon href=https://placehold.co/192x192/1877f2/ffffff/png?text=A>
-
-
-<link rel=icon href='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=100 height=100 rx=20 fill=%22%231877f2%22/><text x=50 y=72 font-size=70 text-anchor=middle fill=white font-family=Arial font-weight=bold>A</text></svg>'>
-
-
-
-<!DOCTYPE html>
-<meta name=viewport content="width=device-width">
-<style>body{font-family:sans-serif;background:#eee}header{background:#1877f2;color:#fff;padding:15px;font-size:24px}.p{background:#fff;margin:10px;padding:15px;border-radius:10px}textarea{width:95%;height:70px}button{background:#1877f2;color:#fff;border:0;padding:10px}.e{display:none;font-size:30px}.e span{padding:5px}</style>
-<header>Addah</header>
-
-
-
-<div class=p style="display:flex;gap:8px;align-items:center"><input placeholder="🔍 খুঁজো..." style="flex:1;padding:9px;border-radius:20px;border:0;background:#f0f2f5"> <span style="font-size:22px">➕</span> <span style="font-size:22px">💬</span> <span style="font-size:22px">🔔</span></div>
-
-
-
-
-<div class=p style="text-align:center"><div style="height:90px;background:#1877f2;border-radius:12px"></div><div style="font-size:70px;margin-top:-40px">👤</div><h2 style="margin:0">Mohammad siam Rahman</h2><p style="color:#666">Addah তে স্বাগতম 😊</p><button style="background:#1877f2;color:#fff;border:0;padding:10px 20px;border-radius:8px">✏️ প্রোফাইল সাজাও</button> <button style="background:#e4e6eb;border:0;padding:10px 20px;border-radius:8px">...</button></div>
-
-
-
-
-
-<div class=p><b>📸 স্টোরি</b><div style="display:flex;gap:10px;overflow:auto;margin-top:10px"><div style="text-align:center"><div style="width:70px;height:110px;background:#e4e6eb;border-radius:12px;font-size:34px;padding-top:25px">➕</div><small>তোমার স্টোরি</small></div><div style="text-align:center"><div style="width:70px;height:110px;background:#1877f2;border-radius:12px;font-size:34px;padding-top:25px">👤</div><small>বন্ধু ১</small></div><div style="text-align:center"><div style="width:70px;height:110px;background:#42b883;border-radius:12px;font-size:34px;padding-top:25px">👤</div><small>বন্ধু ২</small></div><div style="text-align:center"><div style="width:70px;height:110px;background:#f02849;border-radius:12px;font-size:34px;padding-top:25px">👤</div><small>বন্ধু ৩</small></div></div></div>
-
-।<div class=p><b>Mohammad siam Rahman</b><br><br><textarea id=t></textarea><br><button onclick=post()>পোস্ট</button></div>
-
-
-
-
-<div style="position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;font-size:24px;border-top:1px solid #ddd;z-index:9"><span>🏠</span><span>👥</span><span>📺</span><span>🔔</span><span>👤</span></div><div style="height:60px"></div>
-
-
-
-
-
-
-<div class=p style="display:flex;justify-content:space-around"><button onclick="this.innerHTML='💙 লাইক'" style="border:0;background:#fff;font-size:16px">👍 লাইক</button><button style="border:0;background:#fff;font-size:16px">💬 কমেন্ট</button><button style="border:0;background:#fff;font-size:16px">↗️ শেয়ার</button></div>
-
-<div id=s>
-
-
-<div class=p><b>💬 মেসেজ</b><div id=ms style="height:150px;overflow:auto;border:1px solid #eee;border-radius:10px;padding:8px;margin:8px 0"></div><input id=mi placeholder="মেসেজ লেখো..." style="width:75%;padding:8px;border-radius:20px;border:1px solid #ccc"> <button onclick="if(mi.value){ms.innerHTML+='<div style=text-align:right;margin:4px><span style=background:#1877f2;color:#fff;padding:6px 12px;border-radius:18px;display:inline-block>'+mi.value+'</span></div>';mi.value='';ms.scrollTop=9999}">➤</button><
-<div class=p style="font-size:28px"><b>😊 ইমোজি</b><br><span onclick="t.value+=this.innerText">😂</span> <span onclick="t.value+=this.innerText">❤️</span> <span onclick="t.value+=this.innerText">👍</span> <span onclick="t.value+=this.innerText">😍</span> <span onclick="t.value+=this.innerText">😢</span> <span onclick="t.value+=this.innerText">🔥</span> <span onclick="t.value+=this.innerText">🎉</span> <span onclick="t.value+=this.innerText">😎</span></div>
-
-
-
-
-<div class=p><b>📝 নোট</b><br><br><textarea id=nt placeholder="নোট লেখো..." style="width:100%;height:80px;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></textarea><br><button onclick="localStorage.nt=nt.value;alert('📝 নোট সেভ হইছে!')" style="background:#1877f2;color:#fff;border:0;padding:10px 20px;border-radius:20px;margin-top:8px">সেভ করো</button> <button onclick="nt.value=localStorage.nt||'';alert('📝 নোট আসছে!')" style="padding:10px 20px;border-radius:20px;margin-top:8px">নোট দেখো</button></div>
-
-।</div>
-<script>
-function post(){if(!t.value)return;s.innerHTML='<div class=p><b>Mohammad siam Rahman</b><br>'+t.value+'<div class=e><span onclick=r(this)>👍</span><span onclick=r(this)>❤️</span><span onclick=r(this)>😆</span><span onclick=r(this)>😮</span><span onclick=r(this)>😢</span><span onclick=r(this)>😡</span></div><br><button onclick=p(this)>👍 লাইক</button> <b></b></div>'+s.innerHTML;t.value=''}
-function p(b){b.parentNode.querySelector('.e').style.display='block'}
-function r(x){let d=x.parentNode.parentNode;d.querySelector('button').innerText=x.innerText;d.querySelectorAll('b')[1].innerText=' 1';x.parentNode.style.display='none'}
-</script>
- <!--
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Addah</title>
-<link rel=icon href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231877f2'/><text x='50' y='72' font-size='65' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
-
-<link rel=icon href=https://placehold.co/192x192/1877f2/ffffff/png?text=A>
-
-
-https://github.com/mohammadsiamrahman/Addah/edit/main/index.html
-
-ন
-
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="FB_IMG_17981820779299654.jpg">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <style>
-
-header{background:#1877f2;color:white;padding:15px;font-size:28px;font-weight:bold;text-align:center}
-.box,.post{background:white;margin:15px;padding:15px;border-radius:10px}
-textarea{width:95%;height:80px;font-size:18px}
-button{background:#1877f2;color:white;border:0;padding:10px 25px;border-radius:8px;font-size:18px}
-.like{background:white;color:#1877f2;border:1px solid #1877f2;margin-top:10px}
-.name{font-weight:bold;margin-bottom:8px}
+body{margin:0;background:#eef0f4;font-family:sans-serif;color:#17202e;padding-bottom:70px}
+header{position:sticky;top:0;z-index:2;background:#1877f2;color:#fff;padding:12px;display:flex;gap:12px;align-items:center}
+header b{font-size:24px}
+header input{flex:1;min-width:0;margin:0;border:0;border-radius:20px}
+main{max-width:520px;margin:auto}
+.c{background:#fff;margin:10px;padding:14px;border-radius:12px}
+input,textarea{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border:1px solid #ccd;border-radius:10px;font:inherit}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:#e4e6eb;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+.p{background:#1877f2;color:#fff}
+svg{width:22px;height:22px}
+.mid{text-align:center}
+.cover{height:90px;background:#1877f2;border-radius:10px}
+.av{width:80px;height:80px;margin:-40px auto 6px;border-radius:50%;background:#e4e6eb;border:4px solid #fff;display:grid;place-items:center}
+.row{display:flex;gap:8px;overflow:auto}
+.st{min-width:72px;height:105px;border-radius:12px;background:#1877f2;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px;gap:8px}
+.acts{display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:8px;margin-top:8px}
+.on{color:#1877f2;font-weight:bold}
+.post img{width:100%;border-radius:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:8px}
+nav button{background:none}
+#edit{display:none}
 </style>
 </head>
 <body>
-<header>Addah</header>
-<div class="box">
-<div class="name">Mohammad siam Rahman</div>
-<textarea id="t" placeholder="কি ভাবতাছো?"></textarea>
-<br><br>
-<button onclick="post()">পোস্ট করো</button>
-</div>
-<div id="feed">
-<div class="post">
-<div class="name">Addah</div>
-স্বাগতম! এইটা তোমার নিজের অ্যাপ
-<br>
-<button class="like" onclick="this.innerText='লাইক হইছে'">লাইক</button>
-</div>
-</div>
+<header><b>Addah</b><input id="q" placeholder="খুঁজো..."></header>
+<main>
+<section class="c mid">
+  <div class="cover"></div><div class="av"><i data-lucide="user"></i></div>
+  <h2 id="nm">Mohammad siam Rahman</h2>
+  <p id="bio">Addah তে স্বাগতম 😊</p>
+  <button class="p" id="eb"><i data-lucide="pencil"></i>প্রোফাইল সাজাও</button>
+  <div id="edit">
+    <input id="ni" placeholder="তোমার নাম"><input id="bi" placeholder="তোমার সম্পর্কে">
+    <button class="p" id="sv">সেভ করো</button>
+  </div>
+</section>
+<section class="c">
+  <textarea id="t" placeholder="কী ভাবছেন?"></textarea>
+  <input type="file" id="f" accept="image/*">
+  <button class="p" id="pb">পোস্ট করো</button>
+</section>
+<section class="c"><b>স্টোরি</b><div class="row">
+  <div class="st"><i data-lucide="plus"></i>তোমার স্টোরি</div>
+  <div class="st"><i data-lucide="user"></i>বন্ধু ১</div>
+  <div class="st"><i data-lucide="user"></i>বন্ধু ২</div>
+  <div class="st"><i data-lucide="user"></i>বন্ধু ৩</div>
+</div></section>
+<div id="feed"></div>
+<section class="c" id="msg"><b>মেসেজ</b><div id="ms"></div>
+  <input id="mi" placeholder="মেসেজ লেখো..."><button class="p" id="mb"><i data-lucide="send"></i></button>
+</section>
+<section class="c"><b>নোট</b>
+  <textarea id="nt" placeholder="নোট লেখো..."></textarea><button class="p" id="nb">সেভ করো</button>
+</section>
+</main>
+<nav>
+  <button aria-label="হোম" onclick="scrollTo(0,0)"><i data-lucide="house"></i></button>
+  <button aria-label="বন্ধু"><i data-lucide="users"></i></button>
+  <button aria-label="ভিডিও"><i data-lucide="tv"></i></button>
+  <button aria-label="নোটিফিকেশন"><i data-lucide="bell"></i></button>
+  <button aria-label="প্রোফাইল" onclick="scrollTo(0,0)"><i data-lucide="user"></i></button>
+</nav>
 <script>
-function post(){
-let v=document.getElementById('t').value;
-if(!v)return;
-let d=document.createElement('div');
-d.className='post';
-d.innerHTML='<div class="name">তুমি</div>'+v;
-document.getElementById('feed').prepend(d);
-document.getElementById('t').value='';
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('সেভ হয়নি, জায়গা শেষ')}};
+const icons=()=>window.lucide&&lucide.createIcons();
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e};
+
+let prof=get('prof',null);
+function showProf(){if(prof){$('nm').textContent=prof.n;$('bio').textContent=prof.b}}
+$('eb').onclick=()=>{$('edit').style.display='block';$('ni').value=$('nm').textContent;$('bi').value=$('bio').textContent};
+$('sv').onclick=()=>{prof={n:$('ni').value||$('nm').textContent,b:$('bi').value};put('prof',prof);showProf();$('edit').style.display='none'};
+
+let posts=get('posts',[{n:'Addah',t:'স্বাগতম! এইটা তোমার নিজের অ্যাপ'}]);
+function render(){
+  $('feed').textContent='';
+  posts.forEach(p=>{
+    const c=el('article','','c post');
+    c.append(el('b',p.n),el('p',p.t));
+    if(p.img){const i=el('img');i.src=p.img;c.append(i)}
+    const a=el('div','','acts');
+    const like=el('button','',p.like?'on':'');
+    like.innerHTML='<i data-lucide="thumbs-up"></i>লাইক';
+    like.onclick=()=>{p.like=!p.like;put('posts',posts);render()};
+    const com=el('button');com.innerHTML='<i data-lucide="message-circle"></i>কমেন্ট';
+    com.onclick=()=>{const v=prompt('কমেন্ট লেখো');if(v){(p.c=p.c||[]).push(v);put('posts',posts);render()}};
+    const sh=el('button');sh.innerHTML='<i data-lucide="share-2"></i>শেয়ার';
+    sh.onclick=()=>navigator.share?navigator.share({title:'Addah',url:location.href}):prompt('লিংক কপি করো',location.href);
+    a.append(like,com,sh);c.append(a);
+    (p.c||[]).forEach(x=>c.append(el('p',x)));
+    $('feed').append(c);
+  });
+  icons();
 }
-</script><script>setInterval(()=>{if(!document.getElementById('cmok')){let h=document.createElement('div');h.id='cmok';h.textContent='💬 কমেন্ট চালু';h.style.cssText='background:green;color:white;text-align:center;padding:8px;font-weight:bold';document.body.prepend(h)}document.querySelectorAll('div,button,span,a').forEach(b=>{let t=b.textContent.trim();if(/লাইক\s_\d/.test(t)&&t.length<20&&!b.dataset.x&&![...b.children].some(e=>/লাইক\s_\d/.test(e.textContent))){b.dataset.x=1;let c=document.createElement('button');c.textContent='💬 কমেন্ট';c.style.cssText='width:49%;padding:12px;margin:4px 0;font-size:16px';let s=document.createElement('button');s.textContent='↗ শেয়ার';s.style.cssText=c.style.cssText;b.after(s);b.after(c);c.onclick=e=>{e.stopPropagation();let v=prompt('কমেন্ট লেখো');if(v){let d=document.createElement('div');d.textContent='💬 '+v;b.parentElement.append(d)}};s.onclick=e=>{e.stopPropagation();navigator.share?navigator.share({title:'Addah',url:location.href}):prompt('লিংক কপি করো',location.href)}}})},1000);</script>
- <script src="fb.js"></script>
- -->
-<script>
-document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('প্রোফাইল সাজাও')){b.onclick=()=>{let m=document.querySelector('[id*=edit i],[id*=modal i],[class*=modal i]');if(m){m.style.display='flex';m.classList.remove('hidden')}else alert('খুলছে')}}})
-</script> 
+async function shrink(file){
+  const m=await createImageBitmap(file),c=el('canvas');
+  c.width=Math.min(800,m.width);c.height=c.width*m.height/m.width;
+  c.getContext('2d').drawImage(m,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.7);
+}
+$('pb').onclick=async()=>{
+  const t=$('t').value.trim(),file=$('f').files[0];
+  if(!t&&!file)return;
+  posts.unshift({n:$('nm').textContent,t,img:file?await shrink(file):''});
+  put('posts',posts);$('t').value=$('f').value='';render();
+};
+$('q').oninput=()=>document.querySelectorAll('.post').forEach(p=>p.hidden=!p.textContent.toLowerCase().includes($('q').value.toLowerCase()));
+$('mb').onclick=()=>{const v=$('mi').value.trim();if(v){$('ms').append(el('p',v));$('mi').value=''}};
+$('nt').value=localStorage.getItem('nt')||'';
+$('nb').onclick=()=>{try{localStorage.setItem('nt',$('nt').value);alert('নোট সেভ হইছে!')}catch(e){}};
+showProf();render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
 </body>
 </html>
