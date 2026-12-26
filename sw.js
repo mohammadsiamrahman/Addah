@@ -1,3 +1,17 @@
-
-
-const C='addah*2*;self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.json','./FB_IMG_17981820779299654.jpg'])))}) ;self.addEventListener('activate',e=>e.waitUntil(clients.claim()));self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{let x=n.clone();caches.open(C).then(c=>c.put(e.request,x));return n}).catch(()=>caches.match('./index.html'))))})
+const C='addah-v3';
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(
+  caches.keys()
+    .then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))
+    .then(()=>clients.claim())
+));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  e.respondWith(
+    fetch(e.request,{cache:'no-cache'}).then(n=>{
+      const x=n.clone();
+      caches.open(C).then(c=>c.put(e.request,x));
+      return n;
+    }).catch(()=>caches.match(e.request))
+  );
+});
