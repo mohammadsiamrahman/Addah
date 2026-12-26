@@ -1,6 +1,70 @@
 
 
-<input type=file id=f>
+html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আড্ডা</title>
+<style>
+body{font-family:sans-serif;background:#f0f2f5;margin:0}
+header{background:#1877f2;color:#fff;padding:15px;font-size:24px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+button{background:#1877f2;color:#fff;border:0;padding:10px 15px;border-radius:8px;font-size:16px}
+header button{background:#fff;color:#1877f2;font-weight:bold}
+.box{background:#fff;margin:15px;padding:15px;border-radius:12px}
+textarea,input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+.post{background:#fff;margin:15px;padding:15px;border-radius:12px}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}
+.card{background:#fff;padding:20px;border-radius:12px;width:85%;max-width:350px}
+</style>
+</head>
+<body>
+<header>আড্ডা <button id="profileBtn">প্রোফাইল সাজাও</button></header>
+<div class="box">
+<h3 id="myName">আমার নাম</h3>
+<p id="myBio"></p>
+<textarea id="postText" placeholder="কি ভাবতেছো?"></textarea>
+<button id="postBtn">পোস্ট করো</button>
+</div>
+<div id="feed"></div>
+<div id="modal">
+<div class="card">
+<h3>প্রোফাইল সাজাও</h3>
+<input id="nameInput" placeholder="তোমার নাম">
+<input id="bioInput" placeholder="তোমার সম্পর্কে">
+<button id="saveBtn">সেভ করো</button>
+<button id="closeBtn" style="background:#666">বন্ধ করো</button>
+</div>
+</div>
+<script>
+var modal=document.getElementById('modal');
+document.getElementById('profileBtn').onclick=function(){modal.style.display='flex';};
+document.getElementById('closeBtn').onclick=function(){modal.style.display='none';};
+document.getElementById('saveBtn').onclick=function(){
+var n=document.getElementById('nameInput').value;
+var b=document.getElementById('bioInput').value;
+if(n){document.getElementById('myName').textContent=n;localStorage.setItem('name',n);}
+document.getElementById('myBio').textContent=b;
+localStorage.setItem('bio',b);
+modal.style.display='none';
+};
+document.getElementById('postBtn').onclick=function(){
+var t=document.getElementById('postText').value;
+if(!t)return;
+var d=document.createElement('div');
+d.className='post';
+d.textContent=t;
+document.getElementById('feed').prepend(d);
+document.getElementById('postText').value='';
+};
+var sn=localStorage.getItem('name');
+var sb=localStorage.getItem('bio');
+if(sn)document.getElementById('myName').textContent=sn;
+if(sb)document.getElementById('myBio').textContent=sb;
+</script>
+</body>
+</html>
 
 
 
