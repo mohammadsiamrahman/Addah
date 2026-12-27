@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addah</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="FB_IMG_17981820779299654.jpg">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>img[src^="data:image"]{max-width:100%;height:auto!important;max-height:min(125vw,650px);object-fit:cover;object-position:top}
+body{margin:0;background:#eef0f4;font-family:sans-serif;color:#17202e;padding-bottom:70px}
+header{position:sticky;top:0;z-index:2;background:#1877f2;color:#fff;padding:12px;display:flex;gap:12px;align-items:center}
+header b{font-size:24px}
+header input{flex:1;min-width:0;margin:0;border:0;border-radius:20px}
+main{max-width:520px;margin:auto}
+.c{background:#fff;margin:10px;padding:14px;border-radius:12px}
+input,textarea{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border:1px solid #ccd;border-radius:10px;font:inherit}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:#e4e6eb;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+.p{background:#1877f2;color:#fff}
+svg{width:22px;height:22px}
+.mid{text-align:center}
+.cover{height:90px;background:#1877f2;border-radius:10px}
+.av{width:80px;height:80px;margin:-40px auto 6px;border-radius:50%;background:#e4e6eb;border:4px solid #fff;display:grid;place-items:center}
+.row{display:flex;gap:8px;overflow:auto}
+.st{min-width:72px;height:105px;border-radius:12px;background:#1877f2;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px;gap:8px}
+.acts{display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:8px;margin-top:8px}
+.on{color:#1877f2;font-weight:bold}
+.post img{width:100%;border-radius:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:8px}
+nav button{background:none}
+#edit{display:none}
+[hidden]{display:none!important}
+nav{z-index:3;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;padding:8px 0}
+nav button.on{color:#1877f2}
+.fr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eee;flex-wrap:wrap}
+.fr span{flex:1;min-width:120px;overflow-wrap:anywhere}
+.c video{width:100%;max-height:70vh;background:#000;border-radius:8px;margin:8px 0}
+.hint{color:#667;font-size:13px}
+</style>
+</head>
+<body>
+<header><b>Addah</b><input id="q" placeholder="খুঁজো..."></header>
+<main>
+<div id="home">
+<section class="c mid">
+  <div class="cover"></div><div class="av"><i data-lucide="user"></i></div>
+  <h2 id="nm">Mohammad siam Rahman</h2>
+  <p id="bio">Addah তে স্বাগতম 😊</p>
+  <button class="p" id="eb"><i data-lucide="pencil"></i>প্রোফাইল সাজাও</button>
+  <div id="edit">
+    <input id="ni" placeholder="তোমার নাম"><input id="bi" placeholder="তোমার সম্পর্কে">
+    <button class="p" id="sv">সেভ করো</button>
+  </div>
+</section>
+<section class="c">
+  <textarea id="t" placeholder="কী ভাবছেন?"></textarea>
+  <input type="file" id="f" accept="image/*">
+  <button class="p" id="pb">পোস্ট করো</button>
+</section>
+<section class="c"><b>স্টোরি</b><div class="row">
+  <div class="st"><i data-lucide="plus"></i>তোমার স্টোরি</div>
+  <div class="st"><i data-lucide="user"></i>বন্ধু ১</div>
+  <div class="st"><i data-lucide="user"></i>বন্ধু ২</div>
+  <div class="st"><i data-lucide="user"></i>বন্ধু ৩</div>
+</div></section>
+<div id="feed"></div>
+<section class="c" id="msg"><b>মেসেজ</b><div id="ms"></div>
+  <input id="mi" placeholder="মেসেজ লেখো..."><button class="p" id="mb"><i data-lucide="send"></i></button>
+</section>
+<section class="c"><b>নোট</b>
+  <textarea id="nt" placeholder="নোট লেখো..."></textarea><button class="p" id="nb">সেভ করো</button>
+</section>
+</div>
+
+<div id="friends" hidden>
+<section class="c"><b>বন্ধু যোগ করো</b>
+  <input id="fn" placeholder="বন্ধুর নাম লেখো" maxlength="40">
+  <button class="p" id="fa"><i data-lucide="user-plus"></i>যোগ করো</button>
+  <p class="hint">এই তালিকা আপাতত শুধু তোমার ফোনে থাকে।</p>
+</section>
+<section class="c"><b>ফ্রেন্ড রিকোয়েস্ট</b><div id="rl"></div></section>
+<section class="c"><b>বন্ধু তালিকা</b><div id="fl"></div></section>
+</div>
+
+<div id="video" hidden>
+<section class="c"><b>ভিডিও আপলোড</b>
+  <input id="vt" placeholder="ভিডিওর শিরোনাম" maxlength="80">
+  <input type="file" id="vf" accept="video/*">
+  <button class="p" id="vb"><i data-lucide="upload"></i>আপলোড করো</button>
+  <p class="hint">ভিডিও শুধু এই ফোনেই সেভ হয়। সর্বোচ্চ ৫০ MB।</p>
+</section>
+<div id="vl"></div>
+</div>
+
+<div id="notif" hidden>
+<section class="c"><b>নোটিফিকেশন</b><div id="nl"></div></section>
+</div>
+</main>
+<nav>
+  <button aria-label="হোম" data-go="home" class="on"><i data-lucide="house"></i></button>
+  <button aria-label="বন্ধু" data-go="friends"><i data-lucide="users"></i></button>
+  <button aria-label="ভিডিও" data-go="video"><i data-lucide="tv"></i></button>
+  <button aria-label="নোটিফিকেশন" data-go="notif"><i data-lucide="bell"></i></button>
+  <button aria-label="প্রোফাইল" data-go="profile"><i data-lucide="user"></i></button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('সেভ হয়নি, জায়গা শেষ')}};
+const icons=()=>window.lucide&&lucide.createIcons();
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e};
+
+let prof=get('prof',null);
+function showProf(){if(prof){$('nm').textContent=prof.n;$('bio').textContent=prof.b}}
+$('eb').onclick=()=>{$('edit').style.display='block';$('ni').value=$('nm').textContent;$('bi').value=$('bio').textContent};
+$('sv').onclick=()=>{prof={n:$('ni').value||$('nm').textContent,b:$('bi').value};put('prof',prof);showProf();$('edit').style.display='none'};
+
+let posts=get('posts',[{n:'Addah',t:'স্বাগতম! এইটা তোমার নিজের অ্যাপ'}]);
+function render(){
+  $('feed').textContent='';
+  posts.forEach(p=>{
+    const c=el('article','','c post');
+    c.append(el('b',p.n),el('p',p.t));
+    if(p.img){const i=el('img');i.src=p.img;c.append(i)}
+    const a=el('div','','acts');
+    const like=el('button','',p.like?'on':'');
+    like.innerHTML='<i data-lucide="thumbs-up"></i>লাইক';
+    like.onclick=()=>{p.like=!p.like;put('posts',posts);render()};
+    const com=el('button');com.innerHTML='<i data-lucide="message-circle"></i>কমেন্ট';
+    com.onclick=()=>{const v=prompt('কমেন্ট লেখো');if(v){(p.c=p.c||[]).push(v);put('posts',posts);render()}};
+    const sh=el('button');sh.innerHTML='<i data-lucide="share-2"></i>শেয়ার';
+    sh.onclick=()=>navigator.share?navigator.share({title:'Addah',url:location.href}):prompt('লিংক কপি করো',location.href);
+    a.append(like,com,sh);c.append(a);
+    (p.c||[]).forEach(x=>c.append(el('p',x)));
+    $('feed').append(c);
+  });
+  icons();
+}
+async function shrink(file){
+  const m=await createImageBitmap(file),c=el('canvas');
+  c.width=Math.min(800,m.width);c.height=c.width*m.height/m.width;
+  c.getContext('2d').drawImage(m,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.7);
+}
+$('pb').onclick=async()=>{
+  const t=$('t').value.trim(),file=$('f').files[0];
+  if(!t&&!file)return;
+  posts.unshift({n:$('nm').textContent,t,img:file?await shrink(file):''});
+  put('posts',posts);$('t').value=$('f').value='';render();
+};
+function search(){
+  const q=$('q').value.toLowerCase();
+  document.querySelectorAll('.post,.fr,.vid').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q));
+}
+$('q').oninput=search;
+
+/* পেজ বদলানো */
+function go(name){
+  const page=name==='profile'?'home':name;
+  ['home','friends','video','notif'].forEach(id=>$(id).hidden=id!==page);
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  if(name==='notif')renderNotif();
+  search();scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* বন্ধু: আলাদা কী, পুরোনো ডেটায় হাত পড়ে না */
+let friends=get('addah_friends',[]),reqs=get('addah_requests',[]);
+const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.onclick=fn;return b};
+function saveF(){put('addah_friends',friends);put('addah_requests',reqs);renderF()}
+function renderF(){
+  $('rl').textContent='';$('fl').textContent='';
+  reqs.forEach((n,i)=>{
+    const r=el('div','','fr');
+    r.append(el('span',n),
+      btn('গ্রহণ করো',()=>{friends.push(n);reqs.splice(i,1);saveF()},'p'),
+      btn('মুছে ফেলো',()=>{reqs.splice(i,1);saveF()}));
+    $('rl').append(r);
+  });
+  friends.forEach((n,i)=>{
+    const r=el('div','','fr');
+    r.append(el('span',n),btn('বাদ দাও',()=>{if(confirm(n+' কে বাদ দেবে?')){friends.splice(i,1);saveF()}}));
+    $('fl').append(r);
+  });
+  if(!reqs.length)$('rl').append(el('p','কোনো রিকোয়েস্ট নেই','hint'));
+  if(!friends.length)$('fl').append(el('p','এখনো কোনো বন্ধু নেই। উপরে নাম লিখে যোগ করো।','hint'));
+  search();
+}
+$('fa').onclick=()=>{
+  const n=$('fn').value.trim();
+  if(!n)return alert('আগে নাম লেখো');
+  if(friends.includes(n)||reqs.includes(n))return alert('এই নাম আগে থেকেই আছে');
+  reqs.push(n);$('fn').value='';saveF();
+};
+
+/* ভিডিও: LocalStorage-এ জায়গা কম, তাই IndexedDB */
+const dbp=new Promise((ok,no)=>{
+  const r=indexedDB.open('addah_videos',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id',autoIncrement:true});
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);
+});
+async function store(mode,fn){
+  const db=await dbp;
+  return new Promise((ok,no)=>{
+    const tx=db.transaction('v',mode),req=fn(tx.objectStore('v'));
+    tx.oncomplete=()=>ok(req.result);tx.onerror=tx.onabort=()=>no(tx.error);
+  });
+}
+let urls=[];
+async function renderV(){
+  try{
+    const list=(await store('readonly',s=>s.getAll())).reverse();
+    urls.forEach(URL.revokeObjectURL);urls=[];
+    $('vl').textContent='';
+    list.forEach(v=>{
+      const c=el('article','','c vid'),p=el('video'),u=URL.createObjectURL(v.file);
+      urls.push(u);p.src=u;p.controls=true;p.playsInline=true;p.preload='metadata';
+      c.append(el('b',v.title),p,btn('মুছে ফেলো',async()=>{
+        if(!confirm('ভিডিওটি মুছবে?'))return;
+        try{await store('readwrite',s=>s.delete(v.id));renderV()}catch(e){alert('মুছা যায়নি')}
+      }));
+      $('vl').append(c);
+    });
+    if(!list.length)$('vl').append(el('p','এখনো কোনো ভিডিও নেই','c hint'));
+    icons();search();
+  }catch(e){$('vl').textContent='';$('vl').append(el('p','এই ব্রাউজারে ভিডিও সেভ করা যাচ্ছে না','c'))}
+}
+$('vb').onclick=async()=>{
+  const file=$('vf').files[0];
+  if(!file)return alert('আগে ভিডিও বেছে নাও');
+  if(!file.type.startsWith('video/'))return alert('শুধু ভিডিও ফাইল দাও');
+  if(file.size>50*1024*1024)return alert('ভিডিওটি ৫০ MB-র বেশি');
+  $('vb').disabled=true;
+  try{
+    await store('readwrite',s=>s.add({title:$('vt').value.trim()||file.name,file}));
+    $('vt').value=$('vf').value='';await renderV();
+  }catch(e){alert('সেভ হয়নি, ফোনে জায়গা কম থাকতে পারে')}
+  $('vb').disabled=false;
+};
+
+/* নোটিফিকেশন */
+function renderNotif(){
+  $('nl').textContent='';
+  reqs.forEach(n=>{const r=el('div','','fr');r.append(el('span',n+' এর রিকোয়েস্ট অপেক্ষায় আছে'),btn('দেখো',()=>go('friends')));$('nl').append(r)});
+  posts.forEach(p=>(p.c||[]).forEach(x=>{const r=el('div','','fr');r.append(el('span','কমেন্ট: '+x),btn('দেখো',()=>go('home')));$('nl').append(r)}));
+  if(!$('nl').children.length)$('nl').append(el('p','কোনো নোটিফিকেশন নেই','hint'));
+}
+$('mb').onclick=()=>{const v=$('mi').value.trim();if(v){$('ms').append(el('p',v));$('mi').value=''}};
+$('nt').value=localStorage.getItem('nt')||'';
+$('nb').onclick=()=>{try{localStorage.setItem('nt',$('nt').value);alert('নোট সেভ হইছে!')}catch(e){}};
+showProf();render();renderF();renderV();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
