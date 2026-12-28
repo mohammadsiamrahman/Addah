@@ -88,8 +88,9 @@ nav button.on{color:#1877f2}
   <input id="vt" placeholder="ভিডিওর শিরোনাম" maxlength="80">
   <input type="file" id="vf" accept="video/*">
   <button class="p" id="vb"><i data-lucide="upload"></i>আপলোড করো</button>
-  <p class="hint">ভিডিও শুধু এই ফোনেই সেভ হয়। সর্বোচ্চ ৫০ MB।</p>
+  <p class="hint">আপলোড করা ভিডিও সবাই দেখতে পাবে। সর্বোচ্চ ৫০ MB।</p>
 </section>
+<div id="sl"></div>
 <div id="vl"></div>
 </div>
 
@@ -162,6 +163,7 @@ function go(name){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));
   document.querySelectorAll('video').forEach(v=>v.pause());
   if(name==='notif')renderNotif();
+  if(name==='video')renderS();
   search();scrollTo(0,0);
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -227,17 +229,43 @@ async function renderV(){
     icons();search();
   }catch(e){$('vl').textContent='';$('vl').append(el('p','এই ব্রাউজারে ভিডিও সেভ করা যাচ্ছে না','c'))}
 }
+/* সবার ভিডিও: ফাইল Cloudinary-তে, লিংক Firestore-এ */
+const CLOUD='ix9rzyxk',PRESET='Addah video';
+const VDB='https://firestore.googleapis.com/v1/projects/addah-5bea6/databases/(default)/documents/videos';
+async function renderS(){
+  try{
+    const r=await fetch(VDB+'?pageSize=50&orderBy=at%20desc');
+    if(!r.ok)throw 0;
+    const docs=(await r.json()).documents||[];
+    $('sl').textContent='';
+    docs.forEach(d=>{
+      const f=d.fields,c=el('article','','c vid'),p=el('video');
+      if(!f.url.stringValue.startsWith('https://res.cloudinary.com/'+CLOUD+'/'))return;
+      p.src=f.url.stringValue;p.controls=true;p.playsInline=true;p.preload='metadata';
+      c.append(el('b',f.title.stringValue),p);$('sl').append(c);
+    });
+    if(!docs.length)$('sl').append(el('p','এখনো কেউ ভিডিও দেয়নি','c hint'));
+    search();
+  }catch(e){$('sl').textContent='';$('sl').append(el('p','সবার ভিডিও আনা যাচ্ছে না','c hint'))}
+}
 $('vb').onclick=async()=>{
   const file=$('vf').files[0];
   if(!file)return alert('আগে ভিডিও বেছে নাও');
   if(!file.type.startsWith('video/'))return alert('শুধু ভিডিও ফাইল দাও');
   if(file.size>50*1024*1024)return alert('ভিডিওটি ৫০ MB-র বেশি');
-  $('vb').disabled=true;
+  $('vb').disabled=true;$('vb').textContent='আপলোড হচ্ছে...';
   try{
-    await store('readwrite',s=>s.add({title:$('vt').value.trim()||file.name,file}));
-    $('vt').value=$('vf').value='';await renderV();
-  }catch(e){alert('সেভ হয়নি, ফোনে জায়গা কম থাকতে পারে')}
-  $('vb').disabled=false;
+    const fd=new FormData();fd.append('file',file);fd.append('upload_preset',PRESET);
+    const up=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/video/upload',{method:'POST',body:fd});
+    const j=await up.json();
+    if(!up.ok)throw new Error('Cloudinary: '+(j.error&&j.error.message));
+    const title=($('vt').value.trim()||file.name).slice(0,80);
+    const res=await fetch(VDB,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({fields:{title:{stringValue:title},url:{stringValue:j.secure_url},at:{integerValue:String(Date.now())}}})});
+    if(!res.ok)throw new Error('Firestore: '+res.status);
+    $('vt').value=$('vf').value='';await renderS();
+  }catch(e){alert('আপলোড হয়নি। '+e.message)}
+  $('vb').disabled=false;$('vb').innerHTML='<i data-lucide="upload"></i>আপলোড করো';icons();
 };
 
 /* নোটিফিকেশন */
@@ -250,7 +278,7 @@ function renderNotif(){
 $('mb').onclick=()=>{const v=$('mi').value.trim();if(v){$('ms').append(el('p',v));$('mi').value=''}};
 $('nt').value=localStorage.getItem('nt')||'';
 $('nb').onclick=()=>{try{localStorage.setItem('nt',$('nt').value);alert('নোট সেভ হইছে!')}catch(e){}};
-showProf();render();renderF();renderV();
+showProf();render();renderF();renderV();renderS();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
