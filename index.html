@@ -37,14 +37,44 @@ nav button.on{color:#1877f2}
 .fr span{flex:1;min-width:120px;overflow-wrap:anywhere}
 .c video{width:100%;max-height:70vh;background:#000;border-radius:8px;margin:8px 0}
 .hint{color:#667;font-size:13px}
+
+/* নতুন নিয়ন ডিজাইন */
+:root{color-scheme:dark}
+body{background:#0b0826;color:#eef;padding-bottom:90px}
+header{background:#100a38;border-bottom:1px solid #5b3bd6;gap:10px}
+header b{background:linear-gradient(90deg,#ff4fd8,#ffc14d,#4fd2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header input{background:#1d1552}
+header button{background:none;padding:6px;color:#fff}
+.c{background:#171046;border:1px solid #5b3bd6;box-shadow:0 0 12px #6a2cff55;border-radius:16px}
+input,textarea{background:#100a38;color:#fff;border-color:#4a34a8}
+button{background:#251a63;color:#fff;border:1px solid #6d4be0;border-radius:20px}
+.p,.st{background:linear-gradient(135deg,#8b2cf5,#e0359f)}
+.p{color:#fff}
+.cover{height:170px;background:url(cover.jpg) center/cover,radial-gradient(circle at 80% 22%,#fff 0 16px,#9bf5 17px 26px,transparent 27px),linear-gradient(#141070,#7a2bd0 55%,#ff5fb4 68%,#1b1a6e 70%,#0d0a3a);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.cover strong{font:italic 700 46px cursive;color:#ffd36b;text-shadow:0 0 12px #ff2fd0}
+.cover span{font-size:14px;text-shadow:0 1px 4px #000}
+.av{background:#251a63;border-color:#4fd2ff;position:relative}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.quick button{font-size:12px;padding:8px 2px;gap:3px}
+.quick svg{width:17px;height:17px;color:#ff5fc8}
+.st{min-width:68px;height:auto;background:none;font-size:12px;gap:6px}
+.st svg{box-sizing:content-box;padding:19px;border-radius:50%;border:2px solid #e04cff;background:#251a63;box-shadow:0 0 10px #a23cff}
+.acts{border-color:#3d2c8f}
+.acts button{background:none;border:0}
+.fr{border-color:#3d2c8f}
+.hint{color:#aab0e8}
+nav{background:#100a38;border-color:#5b3bd6;align-items:center;border-radius:20px 20px 0 0}
+nav button{border:0;flex-direction:column;gap:2px;font-size:11px}
+nav button.on{color:#ff5fc8}
+nav .plus{flex:0 0 58px;height:58px;border-radius:50%;border:2px solid #b05cff;box-shadow:0 0 16px #b05cff;margin-top:-28px;background:#171046}
 </style>
 </head>
 <body>
-<header><b>Addah</b><input id="q" placeholder="খুঁজো..."></header>
+<header><b>Addah</b><input id="q" placeholder="খুঁজো..."><button id="hp" aria-label="প্রোফাইল"><i data-lucide="circle-user"></i></button></header>
 <main>
 <div id="home">
 <section class="c mid">
-  <div class="cover"></div><div class="av"><i data-lucide="user"></i></div>
+  <div class="cover"><strong>Addah</strong><span>Connect • Share • Enjoy</span></div><div class="av"><i data-lucide="user"></i></div>
   <h2 id="nm">Mohammad siam Rahman</h2>
   <p id="bio">Addah তে স্বাগতম 😊</p>
   <button class="p" id="eb"><i data-lucide="pencil"></i>প্রোফাইল সাজাও</button>
@@ -57,6 +87,12 @@ nav button.on{color:#1877f2}
   <textarea id="t" placeholder="কী ভাবছেন?"></textarea>
   <input type="file" id="f" accept="image/*">
   <button class="p" id="pb">পোস্ট করো</button>
+  <div class="quick">
+    <button id="ql"><i data-lucide="radio"></i>লাইভ</button>
+    <button id="qv"><i data-lucide="video"></i>ভিডিও</button>
+    <button id="qp"><i data-lucide="image"></i>ফটো</button>
+    <button id="qf"><i data-lucide="smile"></i>অনুভূতি</button>
+  </div>
 </section>
 <section class="c"><b>স্টোরি</b><div class="row">
   <div class="st"><i data-lucide="plus"></i>তোমার স্টোরি</div>
@@ -99,11 +135,11 @@ nav button.on{color:#1877f2}
 </div>
 </main>
 <nav>
-  <button aria-label="হোম" data-go="home" class="on"><i data-lucide="house"></i></button>
-  <button aria-label="বন্ধু" data-go="friends"><i data-lucide="users"></i></button>
-  <button aria-label="ভিডিও" data-go="video"><i data-lucide="tv"></i></button>
-  <button aria-label="নোটিফিকেশন" data-go="notif"><i data-lucide="bell"></i></button>
-  <button aria-label="প্রোফাইল" data-go="profile"><i data-lucide="user"></i></button>
+  <button aria-label="হোম" data-go="home" class="on"><i data-lucide="house"></i>হোম</button>
+  <button aria-label="বন্ধু" data-go="friends"><i data-lucide="users"></i>বন্ধু</button>
+  <button class="plus" id="np" aria-label="নতুন পোস্ট"><i data-lucide="plus"></i></button>
+  <button aria-label="ভিডিও" data-go="video"><i data-lucide="tv"></i>ভিডিও</button>
+  <button aria-label="নোটিফিকেশন" data-go="notif"><i data-lucide="bell"></i>নোটিফিকেশন</button>
 </nav>
 <script>
 const $=id=>document.getElementById(id);
@@ -278,6 +314,12 @@ function renderNotif(){
 $('mb').onclick=()=>{const v=$('mi').value.trim();if(v){$('ms').append(el('p',v));$('mi').value=''}};
 $('nt').value=localStorage.getItem('nt')||'';
 $('nb').onclick=()=>{try{localStorage.setItem('nt',$('nt').value);alert('নোট সেভ হইছে!')}catch(e){}};
+$('hp').onclick=()=>go('profile');
+$('np').onclick=()=>{go('home');$('t').focus();$('t').scrollIntoView({block:'center'})};
+$('qv').onclick=()=>go('video');
+$('qp').onclick=()=>$('f').click();
+$('qf').onclick=()=>{$('t').value+=' 😊';$('t').focus()};
+$('ql').onclick=()=>alert('লাইভ শিগগিরই আসছে');
 showProf();render();renderF();renderV();renderS();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
