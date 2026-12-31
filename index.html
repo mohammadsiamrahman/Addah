@@ -67,6 +67,15 @@ nav{background:#100a38;border-color:#5b3bd6;align-items:center;border-radius:20p
 nav button{border:0;flex-direction:column;gap:2px;font-size:11px}
 nav button.on{color:#ff5fc8}
 nav .plus{flex:0 0 58px;height:58px;border-radius:50%;border:2px solid #b05cff;box-shadow:0 0 16px #b05cff;margin-top:-28px;background:#171046}
+
+body{background:#07041c;padding:0 0 calc(15vw + 20px)}
+header,#home>section{display:none}
+#home>section.show{display:block}
+header.show{display:flex}
+.art{position:relative;max-width:520px;margin:auto;line-height:0}
+.art img{width:100%;display:block}
+.art .h,nav .art .h{position:absolute;background:none;border:0;padding:0;margin:0;box-shadow:none;border-radius:20px;min-width:0}
+nav{display:block;padding:0 0 env(safe-area-inset-bottom,0px);border:0;border-radius:0;background:#07041c}
 </style>
 </head>
 <body><div id="splash" style="position:fixed;inset:0;z-index:99999;background:#0b0b45;transition:opacity .5s">
@@ -82,6 +91,8 @@ nav .plus{flex:0 0 58px;height:58px;border-radius:50%;border:2px solid #b05cff;b
 <header><b>Addah</b><input id="q" placeholder="খুঁজো..."><button id="hp" aria-label="প্রোফাইল"><i data-lucide="circle-user"></i></button></header>
 <main>
 <div id="home">
+<div class="art" id="top"><img src="top.jpg" alt="Addah"><button class="h" data-a="soon" aria-label="মেনু" style="left:1.39%;top:2.12%;width:5.56%;height:5.82%"></button><button class="h" data-a="photo" aria-label="ক্যামেরা" style="left:53.70%;top:1.59%;width:6.48%;height:7.41%"></button><button class="h" data-a="video" aria-label="ভিডিও" style="left:60.37%;top:1.59%;width:6.30%;height:7.41%"></button><button class="h" data-a="soon" aria-label="গেম" style="left:66.85%;top:1.59%;width:6.30%;height:7.41%"></button><button class="h" data-a="soon" aria-label="গিফট" style="left:73.33%;top:1.59%;width:6.11%;height:7.41%"></button><button class="h" data-a="search" aria-label="খোঁজা" style="left:79.81%;top:1.59%;width:6.48%;height:7.41%"></button><button class="h" data-a="notif" aria-label="নোটিফিকেশন" style="left:87.04%;top:1.59%;width:6.11%;height:7.41%"></button><button class="h" data-a="profile" aria-label="সেটিংস" style="left:93.52%;top:1.59%;width:6.02%;height:7.41%"></button><button class="h" data-a="soon" aria-label="দেশ ও ভাষা" style="left:30.09%;top:2.65%;width:19.44%;height:4.76%"></button><button class="h" data-a="photo" aria-label="স্টোরি" style="left:3.70%;top:22.75%;width:11.57%;height:13.23%"></button><button class="h" data-a="soon" aria-label="স্টোরি" style="left:16.67%;top:22.22%;width:62.96%;height:13.76%"></button><button class="h" data-a="soon" aria-label="আরও" style="left:83.33%;top:25.93%;width:12.96%;height:6.88%"></button><button class="h" data-a="write" aria-label="পোস্ট লেখো" style="left:3.70%;top:40.21%;width:86.11%;height:7.94%"></button><button class="h" data-a="photo" aria-label="ছবি" style="left:91.20%;top:40.74%;width:6.02%;height:6.88%"></button><button class="h" data-a="soon" aria-label="ফিড" style="left:18.98%;top:50.79%;width:55.56%;height:5.82%"></button><button class="h" data-a="share" aria-label="শেয়ার" style="left:49.07%;top:92.59%;width:16.67%;height:6.88%"></button><button class="h" data-a="soon" aria-label="লাইক ও কমেন্ট" style="left:7.41%;top:92.59%;width:37.04%;height:6.88%"></button><button class="h" data-a="soon" aria-label="সেভ" style="left:70.37%;top:92.59%;width:25.00%;height:6.88%"></button></div>
+
 <section class="c mid">
   <div class="cover"><strong>Addah</strong><span>Connect • Share • Enjoy</span></div><div class="av"><i data-lucide="user"></i></div>
   <h2 id="nm">Mohammad siam Rahman</h2>
@@ -143,13 +154,7 @@ nav .plus{flex:0 0 58px;height:58px;border-radius:50%;border:2px solid #b05cff;b
 <section class="c"><b>নোটিফিকেশন</b><div id="nl"></div></section>
 </div>
 </main>
-<nav>
-  <button aria-label="হোম" data-go="home" class="on"><i data-lucide="house"></i>হোম</button>
-  <button aria-label="বন্ধু" data-go="friends"><i data-lucide="users"></i>বন্ধু</button>
-  <button class="plus" id="np" aria-label="নতুন পোস্ট"><i data-lucide="plus"></i></button>
-  <button aria-label="ভিডিও" data-go="video"><i data-lucide="tv"></i>ভিডিও</button>
-  <button aria-label="নোটিফিকেশন" data-go="notif"><i data-lucide="bell"></i>নোটিফিকেশন</button>
-</nav>
+<nav><div class="art"><img src="nav.jpg" alt=""><button class="h" data-go="home" aria-label="হোম" style="left:5.56%;top:19.48%;width:10.19%;height:71.43%"></button><button class="h" data-go="friends" aria-label="বন্ধু" style="left:24.07%;top:19.48%;width:12.04%;height:71.43%"></button><button class="h" id="np" aria-label="নতুন পোস্ট" style="left:44.44%;top:3.25%;width:11.11%;height:81.17%"></button><button class="h" data-a="chat" aria-label="চ্যাট" style="left:63.89%;top:12.99%;width:12.04%;height:77.92%"></button><button class="h" data-go="profile" aria-label="প্রোফাইল" style="left:83.33%;top:19.48%;width:12.96%;height:71.43%"></button></div></nav>
 <script>
 const $=id=>document.getElementById(id);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -165,7 +170,7 @@ $('sv').onclick=()=>{prof={n:$('ni').value||$('nm').textContent,b:$('bi').value}
 let posts=get('posts',[{n:'Addah',t:'স্বাগতম! এইটা তোমার নিজের অ্যাপ'}]);
 function render(){
   $('feed').textContent='';
-  posts.forEach(p=>{
+  posts.filter(p=>!(p.t||'').startsWith('স্বাগতম! এইটা')).forEach(p=>{
     const c=el('article','','c post');
     c.append(el('b',p.n),el('p',p.t));
     if(p.img){const i=el('img');i.src=p.img;c.append(i)}
@@ -324,13 +329,45 @@ $('mb').onclick=()=>{const v=$('mi').value.trim();if(v){$('ms').append(el('p',v)
 $('nt').value=localStorage.getItem('nt')||'';
 $('nb').onclick=()=>{try{localStorage.setItem('nt',$('nt').value);alert('নোট সেভ হইছে!')}catch(e){}};
 $('hp').onclick=()=>go('profile');
-$('np').onclick=()=>{go('home');$('t').focus();$('t').scrollIntoView({block:'center'})};
+$('np').onclick=()=>{go('home');post().classList.add('show');$('t').focus();$('t').scrollIntoView({block:'center'})};
 $('qv').onclick=()=>go('video');
 $('qp').onclick=()=>$('f').click();
 $('qf').onclick=()=>{$('t').value+=' 😊';$('t').focus()};
 $('ql').onclick=()=>alert('লাইভ শিগগিরই আসছে');
+const show=(x,y)=>{go('home');x.classList.add('show');(y||x).scrollIntoView({block:'center'})};
+const post=()=>$('t').closest('section');
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+ if(a==='photo'){show(post());$('f').click()}
+ else if(a==='write'){show(post());$('t').focus()}
+ else if(a==='video'||a==='notif')go(a);
+ else if(a==='search'){document.querySelector('header').classList.add('show');$('q').focus()}
+ else if(a==='profile')show($('nm').closest('section'));
+ else if(a==='chat')show($('msg'));
+ else if(a==='share')navigator.share?navigator.share({title:'Addah',url:location.href}):prompt('লিংক কপি করো',location.href);
+ else alert('শিগগিরই আসছে')});
+document.querySelector('[data-go=profile]').onclick=()=>show($('nm').closest('section'));
+$('np').addEventListener('click',()=>post().classList.add('show'));
 showProf();render();renderF();renderV();renderS();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+<script>
+/* নিচের বোতামে ঝিকমিক আলো */
+document.querySelector('nav').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const col=['#fff','#4fd2ff','#b05cff','#ff5fd8','#ffd36b'];
+  const add=(css,frames,opt)=>{const d=document.createElement('i');
+    d.style.cssText='position:fixed;pointer-events:none;z-index:9999;border-radius:50%;'+css;
+    document.body.append(d);d.animate(frames,{fill:'both',...opt}).onfinish=()=>d.remove()};
+  add(`left:${cx-35}px;top:${cy-35}px;width:70px;height:70px;background:radial-gradient(#fff,#b05cffaa 35%,transparent 70%)`,
+    [{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1)'},{opacity:.3},{opacity:.9},{opacity:0,transform:'scale(1.6)'}],{duration:900});
+  for(let i=0;i<28;i++){
+    const z=4+Math.random()*7,c=col[i%5],x=(Math.random()-.5)*90,y=-(70+Math.random()*150);
+    add(`left:${cx-z/2}px;top:${cy-z/2}px;width:${z}px;height:${z}px;background:${c};box-shadow:0 0 ${z*2}px ${c}`,
+      [{opacity:0,transform:'translate(0,0)'},{opacity:1},{opacity:.2},{opacity:1},{opacity:.2},{opacity:1},{opacity:0,transform:`translate(${x}px,${y}px)`}],
+      {duration:1000+Math.random()*600,delay:Math.random()*250,easing:'ease-out'});
+  }
+});
 </script>
 </body>
 </html>
