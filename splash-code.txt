@@ -1,0 +1,10 @@
+<div id="splash" style="position:fixed;inset:0;z-index:99999;background:#0b0a3a;transition:opacity .5s">
+  <img src="splash.jpg" alt="Welcome to Addah" style="width:100%;height:100%;object-fit:contain">
+</div>
+<script>
+  setTimeout(function () {
+    var s = document.getElementById('splash');
+    s.style.opacity = '0';
+    setTimeout(function () { s.remove(); }, 500);
+  }, 2500);
+</script>
